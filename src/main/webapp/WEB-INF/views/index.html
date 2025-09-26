@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="/layout :: head">
+    <title>List Customer</title>
+</head>
+<body>
+<h3>Customers</h3>
+<p>
+    <a th:href="@{/customers/create}">
+        add new customer
+    </a>
+</p>
+<div class="nofily">
+    <div th:if="${success}">
+        <span th:text="${success}"></span>
+    </div>
+</div>
+<table id="customer">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>Edit</th>
+        <th>Delete</th>
+        <th>View</th>
+    </tr>
+    </thead>
+    <tbody th:each="row, rowStat : ${customers}">
+    <td th:text="${row.getName()}"></td>
+    <td th:text="${row.email}"></td>
+    <td th:text="${row.address}"></td>
+    <td><a th:href="@{/customers/{id}/edit(id=${row.getId()})}">Edit</a></td>
+    <td><a th:href="@{/customers/{id}/delete(id=${row.getId()})}">Xóa</a></td>
+    <td><a th:href="@{/customers/{id}/view(id=${row.getId()})}">View</a></td>
+    </tbody>
+</table>
+<footer th:replace="/layout :: footer"></footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="/layout :: head">
+    <title>Delete Customer</title>
+</head>
+<body>
+<p>
+    <a th:href="@{/customers}">
+        back to list
+    </a>
+</p>
+<div id="form">
+    <form action="#" th:action="@{/customers/delete}" th:object="${customer}" method="post" novalidate>
+        <input type="hidden" th:field="*{id}">
+        <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" th:field="*{name}" readonly>
+        </div>
+        <div>
+            <label for="email">email</label>
+            <input type="text" id="email" th:field="*{email}" readonly>
+        </div>
+        <div>
+            <label for="address">address</label>
+            <input type="text" id="address" th:field="*{address}" readonly>
+        </div>
+        <div>
+            <input type="submit" value="Remove">
+        </div>
+    </form>
+</div>
+</body>
+</html>
